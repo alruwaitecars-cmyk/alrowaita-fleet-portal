@@ -1,0 +1,1134 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>شركة الرويتع للتشغيل والصيانة المحدودة - نظام إدارة الأصول</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #0f2942;
+      --primary-light: #1a436b;
+      --accent: #0d9488;
+      --accent-hover: #0f766e;
+      --danger: #dc2626;
+      --warning: #d97706;
+      --success: #16a34a;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #cbd5e1;
+    }
+    * { box-sizing: border-box; font-family: 'Cairo', sans-serif; }
+    body { margin: 0; background: var(--bg); color: var(--text); }
+    .container { max-width: 1280px; margin: 0 auto; padding: 16px; }
+
+    /* Header */
+    .header {
+      background: linear-gradient(135deg, #0b1f33 0%, #163d63 100%);
+      color: #fff;
+      border-radius: 16px;
+      padding: 20px 24px;
+      box-shadow: 0 10px 25px rgba(15, 41, 66, 0.18);
+      margin-bottom: 16px;
+    }
+    .header-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .brand-box { display: flex; align-items: center; gap: 14px; }
+    .company-logo {
+      position: relative;
+      width: 66px; height: 66px; min-width: 66px; min-height: 66px;
+      border-radius: 14px; background: #ffffff;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.2); flex-shrink: 0; padding: 5px;
+      overflow: hidden; border: 2px solid rgba(255,255,255,0.85);
+    }
+    .company-logo svg { width: 54px; height: 54px; display: block; flex-shrink: 0; }
+    .company-logo span { font-size: 1.4rem; font-weight: 800; color: var(--primary); }
+    .header h1 { margin: 0; font-size: 1.45rem; font-weight: 800; }
+    .header .subtitle { margin: 4px 0 0; font-size: 1rem; color: #5eead4; font-weight: 700; }
+    .badges { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; align-items: center; width: 100%; }
+    #lastSyncText { margin-right: auto; margin-inline-start: 18px; }
+    .badge { padding: 4px 12px; border-radius: 999px; font-size: 0.8rem; font-weight: 700; background: rgba(255,255,255,0.12); }
+    .badge.live { background: rgba(22, 163, 74, 0.25); color: #86efac; border: 1px solid #22c55e; }
+    .badge.offline { background: rgba(217, 119, 6, 0.25); color: #fde68a; border: 1px solid #f59e0b; }
+    .badge.syncing { background: rgba(13, 148, 136, 0.25); color: #99f6e4; border: 1px solid #2dd4bf; }
+
+    /* Nav Tabs */
+    .nav-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; padding-top: 14px; border-top: 1px solid rgba(255,255,255,0.15); }
+    .tab-btn {
+      border: none; padding: 9px 16px; border-radius: 10px; font-weight: 700;
+      font-size: 0.9rem; cursor: pointer; background: rgba(255,255,255,0.12);
+      color: #fff; transition: 0.2s;
+    }
+    .tab-btn:hover { background: rgba(255,255,255,0.22); }
+    .tab-btn.active { background: #ffffff; color: var(--primary); }
+    .tab-btn.whatsapp { background: #16a34a; color: #fff; }
+    .tab-btn.copy-link { background: #0d9488; color: #fff; }
+
+    /* Alert Banner */
+    .alert-box {
+      background: #fef2f2; border: 1.5px solid #fca5a5; border-right: 6px solid #dc2626;
+      border-radius: 12px; padding: 14px 18px; margin-bottom: 16px; color: #7f1d1d;
+    }
+    .alert-title { font-weight: 800; font-size: 0.95rem; color: #b91c1c; margin-bottom: 4px; display: flex; align-items: center; gap: 6px; }
+    .alert-text { margin: 0; font-size: 0.9rem; font-weight: 700; line-height: 1.6; }
+
+    /* Cards & Sections */
+    .card {
+      background: var(--card); border-radius: 14px; padding: 18px 20px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.05); border: 1px solid #e2e8f0; margin-bottom: 16px;
+    }
+    .card h2 {
+      margin: 0 0 14px; font-size: 1.1rem; color: var(--primary);
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px;
+    }
+
+    /* Stats */
+    .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin-bottom: 16px; }
+    .stat-card {
+      background: #fff; border-radius: 12px; padding: 14px 16px; border: 1px solid #e2e8f0;
+      display: flex; flex-direction: column; gap: 4px;
+    }
+    .stat-label { font-size: 0.85rem; color: var(--muted); font-weight: 700; }
+    .stat-val { font-size: 1.6rem; font-weight: 800; color: var(--primary); }
+    .stat-val.green { color: var(--success); }
+    .stat-val.red { color: var(--danger); }
+    .stat-val.amber { color: var(--warning); }
+    .stat-card.clickable { cursor: pointer; transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease; }
+    .stat-card.clickable:hover { transform: translateY(-2px); box-shadow: 0 8px 18px rgba(15, 23, 42, 0.08); border-color: var(--primary); }
+    .stat-card.active-filter { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.16); background: #f8fbff; }
+
+    .projects-breakdown-panel {
+      display: none; background: #fff; border: 1.5px solid #cbd5e1; border-radius: 12px;
+      padding: 14px 16px; margin-bottom: 16px; box-shadow: 0 6px 18px rgba(15, 23, 42, 0.06);
+    }
+    .projects-breakdown-panel.open { display: block; }
+    .projects-breakdown-head {
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap;
+      gap: 8px; margin-bottom: 12px; padding-bottom: 8px; border-bottom: 1px solid #e2e8f0;
+    }
+    .projects-breakdown-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; }
+    .project-mini-card {
+      border: 1px solid #e2e8f0; border-radius: 10px; padding: 10px 12px; background: #f8fafc;
+      cursor: pointer; transition: border-color 0.15s ease, background 0.15s ease; display: flex; flex-direction: column; gap: 6px;
+    }
+    .project-mini-card:hover, .project-mini-card.selected { border-color: var(--primary); background: #eff6ff; }
+    .project-mini-title { font-weight: 800; color: var(--text); font-size: 0.92rem; }
+    .project-mini-meta { display: flex; flex-wrap: wrap; gap: 6px; font-size: 0.78rem; color: var(--muted); }
+    .project-mini-badge { background: #fff; border: 1px solid #cbd5e1; border-radius: 999px; padding: 2px 8px; font-weight: 700; color: var(--text); }
+
+    /* Forms */
+    .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+    .form-group { display: flex; flex-direction: column; gap: 5px; }
+    .form-group.full { grid-column: 1 / -1; }
+    label { font-size: 0.85rem; font-weight: 700; color: var(--text); }
+    input, select, textarea {
+      padding: 9px 12px; border-radius: 9px; border: 1.5px solid var(--border);
+      font-size: 0.92rem; background: #fff; color: var(--text); outline: none;
+    }
+    input:focus, select:focus, textarea:focus { border-color: var(--accent); }
+    .btn {
+      padding: 10px 18px; border-radius: 9px; border: none; font-weight: 700;
+      font-size: 0.9rem; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    }
+    .btn:disabled { opacity: 0.6; cursor: not-allowed; }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-accent { background: var(--accent); color: #fff; }
+    .btn-danger { background: var(--danger); color: #fff; }
+    .btn-warning { background: var(--warning); color: #fff; }
+    .btn-outline { background: #f8fafc; color: var(--primary); border: 1.5px solid var(--border); }
+    .btn-sm { padding: 5px 10px; font-size: 0.8rem; border-radius: 7px; }
+
+    /* Table */
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+    th, td { padding: 10px 10px; border-bottom: 1px solid #e2e8f0; text-align: right; white-space: nowrap; }
+    th { background: #f8fafc; color: var(--primary); font-weight: 800; }
+    tr:hover { background: #f8fafc; }
+
+    .pill { padding: 3px 10px; border-radius: 999px; font-size: 0.78rem; font-weight: 700; display: inline-block; }
+    .pill.working { background: #dcfce7; color: #166534; }
+    .pill.broken { background: #fee2e2; color: #991b1b; }
+    .pill.expired { background: #fee2e2; color: #991b1b; }
+    .pill.soon { background: #fef3c7; color: #92400e; }
+    .pill.valid { background: #dcfce7; color: #166534; }
+
+    /* Employee Handover Summary */
+    .emp-summary { background: #f0fdfa; border: 1.5px solid #99f6e4; border-radius: 12px; padding: 14px 16px; margin: 14px 0; }
+    .project-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+    .project-tag {
+      background: #e2e8f0; color: #0f2942; padding: 6px 12px; border-radius: 999px;
+      font-size: 0.85rem; font-weight: 700; display: inline-flex; align-items: center; gap: 8px;
+    }
+    .project-tag button {
+      background: #dc2626; color: #fff; border: none; border-radius: 50%;
+      width: 20px; height: 20px; cursor: pointer; font-weight: 800; line-height: 1;
+    }
+
+    .diag-box {
+      margin-top: 10px; padding: 10px 14px; border-radius: 10px; font-size: 0.85rem;
+      font-weight: 700; background: #f8fafc; border: 1px solid #e2e8f0; color: var(--text);
+    }
+
+    /* Code block for GAS */
+    pre.code-box {
+      background: #0b1f33; color: #e2e8f0; padding: 14px; border-radius: 10px;
+      overflow-x: auto; font-family: Consolas, monospace; font-size: 0.82rem;
+      direction: ltr; text-align: left; max-height: 360px;
+    }
+
+    /* Footer credit */
+    .site-footer {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: center;
+      gap: 8px 22px; margin: 18px 0 8px; padding: 16px 18px; background: #ffffff;
+      border: 1px solid #e2e8f0; border-radius: 12px; color: var(--primary);
+      font-size: 0.9rem; font-weight: 700; text-align: center;
+    }
+    .site-footer a { color: var(--accent-hover); text-decoration: none; direction: ltr; unicode-bidi: isolate; }
+    .site-footer a:hover { text-decoration: underline; }
+
+    .hidden { display: none !important; }
+    .toast {
+      position: fixed; bottom: 20px; left: 20px; background: #0f2942; color: #fff;
+      padding: 12px 18px; border-radius: 10px; font-weight: 700;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.25); z-index: 9999;
+    }
+    @media print {
+      .nav-tabs, .btn, .toast, #syncTab, #historyTab, .form-grid, #logoUploadInput { display: none !important; }
+      .company-logo, .company-logo svg, .company-logo img { display: flex !important; visibility: visible !important; }
+      body { background: #fff; }
+      .card, .header { box-shadow: none; border: 1px solid #cbd5e1; }
+    }
+  </style>
+  <script src="https://cdn.jsdelivr.net/npm/exceljs@4.4.0/dist/exceljs.min.js"></script>
+</head>
+<body>
+  <div class="container">
+    <!-- HEADER -->
+    <div class="header">
+      <div class="header-top">
+        <div class="brand-box">
+          <div class="company-logo" title="شعار شركة الرويتع للتشغيل والصيانة المحدودة (اضغط لتغيير الشعار)" onclick="document.getElementById('logoUploadInput').click()" style="cursor:pointer;">
+            <img id="companyLogoImg" alt="شعار شركة الرويتع" src="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%230f2942'/%3E%3Cstop offset='100%25' stop-color='%230d9488'/%3E%3C/linearGradient%3E%3C/defs%3E%3Ccircle cx='60' cy='60' r='55' fill='url(%23g)'/%3E%3Ccircle cx='60' cy='60' r='47' fill='none' stroke='%23ffffff' stroke-width='2.5' stroke-opacity='0.5'/%3E%3Cpath d='M34 79V41h23c10 0 16 5 16 13 0 7-5 11-12 13l14 12H64L52 69h-6v10zm12-18h11c5 0 7-2 7-6s-2-5-7-5H46zm34-20h9v29h13v9H80z' fill='%23ffffff'/%3E%3C/svg%3E" style="display:block; width:56px; height:56px; object-fit:contain;" />
+            <input type="file" id="logoUploadInput" accept="image/*" style="display:none;" onchange="handleCustomLogoUpload(event)" />
+          </div>
+          <div>
+            <h1>شركة الرويتع للتشغيل والصيانة المحدودة</h1>
+            <div class="subtitle">نظام إدارة الأصول والمركبات والمعدات — بوابة التسليم والاستلام</div>
+          </div>
+        </div>
+        <div style="display:flex; flex-wrap:wrap; gap:8px;">
+          <button class="tab-btn active" data-tab="assetsTab" onclick="switchTab('assetsTab', this)">📋 سجل الأصول</button>
+          <button class="tab-btn" data-tab="handoverTab" onclick="switchTab('handoverTab', this)">🔄 نموذج التسليم والاستلام</button>
+          <button class="tab-btn" data-tab="historyTab" onclick="switchTab('historyTab', this)">🕒 سجل الحركات والبحث</button>
+          <button class="tab-btn" data-tab="syncTab" onclick="switchTab('syncTab', this)">⚙️ الربط والأكواد (GAS)</button>
+          <button class="tab-btn copy-link" onclick="copyPortalLink()">🔗 نسخ الرابط</button>
+          <button class="tab-btn whatsapp" onclick="shareWhatsAppSummary()">💬 مشاركة واتساب</button>
+        </div>
+      </div>
+      <div class="badges">
+        <span id="syncStatusBadge" class="badge offline">وضع محلي (LocalStorage)</span>
+        <span id="recordsCountBadge" class="badge">0 أصل مسجل</span>
+        <span id="lastSyncText" class="badge">آخر مزامنة: لم تتم بعد</span>
+      </div>
+    </div>
+
+    <!-- MANDATORY NOTICE BANNER -->
+    <div class="alert-box">
+      <div class="alert-title">⚠️ تنبيه إداري إلزامي</div>
+      <p class="alert-text">
+        يلتزم جميع السائقين والمشرفين بتوثيق حالة المركبة أو المعدة ورقم اللوحة/الشاسيه والعداد عند الاستلام أو التسليم، ويُمنع تسجيل مركبة مكررة نشطة بعهدة أكثر من سائق دون إتمام إقرار الإخلاء.
+      </p>
+    </div>
+
+    <!-- STATS -->
+    <div class="stats-grid">
+      <div class="stat-card clickable active-filter" data-filter="all" onclick="applyQuickFilter('all', this)">
+        <span class="stat-label">إجمالي الأصول</span>
+        <span id="statTotal" class="stat-val">0</span>
+      </div>
+      <div class="stat-card clickable" data-filter="working" onclick="applyQuickFilter('working', this)">
+        <span class="stat-label">في الخدمة (يعمل)</span>
+        <span id="statWorking" class="stat-val green">0</span>
+      </div>
+      <div class="stat-card clickable" data-filter="broken" onclick="applyQuickFilter('broken', this)">
+        <span class="stat-label">متعطل / صيانة</span>
+        <span id="statBroken" class="stat-val red">0</span>
+      </div>
+      <div class="stat-card clickable" data-filter="soon" onclick="applyQuickFilter('soon', this)">
+        <span class="stat-label">تجديد قريب (≤30 يوم)</span>
+        <span id="statSoon" class="stat-val amber">0</span>
+      </div>
+      <div class="stat-card clickable" onclick="toggleProjectsPanel()">
+        <span class="stat-label">توزيع المشاريع (اضغط للعرض)</span>
+        <span id="statProjects" class="stat-val">0</span>
+      </div>
+    </div>
+
+    <!-- PROJECTS BREAKDOWN PANEL -->
+    <div id="projectsBreakdownPanel" class="projects-breakdown-panel">
+      <div class="projects-breakdown-head">
+        <strong>🏗️ توزيع الأصول حسب المشروع (اضغط على مشروع للتصفية)</strong>
+        <div style="display:flex; gap:8px;">
+          <button class="btn btn-outline btn-sm" onclick="clearProjectFilter()">إلغاء تصفية المشروع</button>
+          <button class="btn btn-outline btn-sm" onclick="toggleProjectsPanel()">إغلاق</button>
+        </div>
+      </div>
+      <div id="projectsBreakdownGrid" class="projects-breakdown-grid"></div>
+    </div>
+
+    <!-- TAB 1: ASSETS -->
+    <div id="assetsTab">
+      <div class="card">
+        <h2>
+          <span>➕ إضافة / تحديث أصل أو مركبة</span>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button class="btn btn-accent btn-sm" onclick="exportExcelRTL()">📊 تصدير Excel (RTL)</button>
+            <button class="btn btn-outline btn-sm" onclick="window.print()">🖨️ طباعة التقرير</button>
+            <button class="btn btn-outline btn-sm" onclick="syncFromCloud()">☁️ مزامنة سحابية</button>
+          </div>
+        </h2>
+        <form id="assetForm" onsubmit="handleAssetSubmit(event)">
+          <input type="hidden" id="editAssetId" />
+          <div class="form-grid">
+            <div class="form-group">
+              <label>نوع الأصل *</label>
+              <select id="assetType" required>
+                <option value="مركبة">مركبة</option>
+                <option value="معدة ثقيلة">معدة ثقيلة</option>
+                <option value="مولد كهربائي">مولد كهربائي</option>
+                <option value="جهاز قياس / معايرة">جهاز قياس / معايرة</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>اسم / طراز الأصل *</label>
+              <input id="assetName" type="text" placeholder="مثال: Toyota Prado 2009" required />
+            </div>
+            <div class="form-group">
+              <label>رقم اللوحة (تنسيق سعودي تلقائي)</label>
+              <input id="assetPlate" type="text" placeholder="مثال: أ ب ج 1234" onblur="this.value = formatKSAPlate(this.value)" />
+            </div>
+            <div class="form-group">
+              <label>رقم الشاسيه / التسلسلي</label>
+              <input id="assetSerial" type="text" placeholder="VIN / Serial" />
+            </div>
+            <div class="form-group">
+              <label>المشروع / الموقع *</label>
+              <input id="assetProject" list="projectsList" type="text" placeholder="مثال: العقيق - محطة التنقية" required />
+              <datalist id="projectsList"></datalist>
+            </div>
+            <div class="form-group">
+              <label>السائق / المسؤول الحالي *</label>
+              <input id="assetDriver" type="text" placeholder="الاسم الكامل" required />
+            </div>
+            <div class="form-group">
+              <label>الحالة التشغيلية *</label>
+              <select id="assetStatus" required>
+                <option value="working">يعمل</option>
+                <option value="broken">متعطل</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>قراءة العداد (كم / ساعة)</label>
+              <input id="assetOdometer" type="number" min="0" placeholder="0" />
+            </div>
+            <div class="form-group">
+              <label>تاريخ انتهاء الاستمارة / الفحص</label>
+              <input id="assetExpiry" type="date" />
+            </div>
+            <div class="form-group full">
+              <label>ملاحظات فنية / إدارية</label>
+              <textarea id="assetNotes" rows="2" placeholder="أي ملاحظات على الإطارات، الزيوت، اللوحة، أو الملحقات..."></textarea>
+            </div>
+          </div>
+          <div style="margin-top:14px; display:flex; gap:10px; flex-wrap:wrap;">
+            <button type="submit" class="btn btn-primary">💾 حفظ الأصل</button>
+            <button type="button" class="btn btn-outline" onclick="resetAssetForm()">تفريغ الحقول</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="card">
+        <h2>
+          <span>📋 جدول الأصول المسجلة</span>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <input id="searchInput" type="text" placeholder="بحث باللوحة، الاسم، السائق، المشروع..." oninput="renderAssetsTable()" style="min-width:260px;" />
+            <select id="projectFilterSelect" onchange="selectedProjectFilter = this.value; renderAssetsTable();">
+              <option value="">كل المشاريع</option>
+            </select>
+          </div>
+        </h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>النوع</th>
+                <th>الاسم / الطراز</th>
+                <th>رقم اللوحة</th>
+                <th>المشروع</th>
+                <th>المسؤول الحالي</th>
+                <th>الحالة</th>
+                <th>العداد</th>
+                <th>الوثائق</th>
+                <th>إجراءات</th>
+              </tr>
+            </thead>
+            <tbody id="assetsTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 2: HANDOVER -->
+    <div id="handoverTab" class="hidden">
+      <div class="card">
+        <h2>🔄 نموذج تسليم واستلام عهدة</h2>
+        <div class="form-grid">
+          <div class="form-group">
+            <label>نوع العملية</label>
+            <select id="handoverAction">
+              <option value="تسليم">تسليم عهدة لموظف</option>
+              <option value="استلام">استلام / إخلاء عهدة</option>
+              <option value="نقل مشروع">نقل بين المشاريع</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>اختر الأصل المسجل</label>
+            <select id="handoverAssetSelect" onchange="onHandoverAssetChange()"></select>
+          </div>
+          <div class="form-group">
+            <label>اسم الموظف / السائق الجديد *</label>
+            <input id="handoverEmployee" type="text" placeholder="الاسم الكامل" oninput="renderEmployeeHandoverSummary()" />
+          </div>
+          <div class="form-group">
+            <label>المشروع المستهدف *</label>
+            <input id="handoverProject" list="projectsList" type="text" placeholder="اسم المشروع" />
+          </div>
+          <div class="form-group">
+            <label>قراءة العداد عند العملية</label>
+            <input id="handoverOdometer" type="number" min="0" />
+          </div>
+          <div class="form-group">
+            <label>حالة الأصل</label>
+            <select id="handoverStatus">
+              <option value="working">يعمل</option>
+              <option value="broken">متعطل</option>
+            </select>
+          </div>
+          <div class="form-group full">
+            <label>إقرار التسليم / الملاحظات</label>
+            <textarea id="handoverNotes" rows="2" placeholder="حالة الهيكل، المفتاح الاحتياطي، العدة..."></textarea>
+          </div>
+        </div>
+
+        <div id="empHandoverSummary" class="emp-summary hidden">
+          <strong>👤 ملخص عهد الموظف: <span id="empSummaryName"></span></strong>
+          <div id="empSummaryItems" class="project-tags"></div>
+        </div>
+
+        <div style="margin-top:14px; display:flex; gap:10px; flex-wrap:wrap;">
+          <button class="btn btn-accent" onclick="executeHandover()">✅ تنفيذ وتوثيق العملية</button>
+          <button class="btn btn-outline" onclick="addProjectTag()">➕ إضافة مشروع للقائمة</button>
+        </div>
+        <div id="projectTagsContainer" class="project-tags"></div>
+      </div>
+    </div>
+
+    <!-- TAB 3: HISTORY -->
+    <div id="historyTab" class="hidden">
+      <div class="card">
+        <h2>
+          <span>🕒 سجل الحركات والبحث في تاريخ السائقين</span>
+          <input id="historySearch" type="text" placeholder="ابحث باسم السائق أو اللوحة أو العملية..." oninput="renderHistoryTable()" style="min-width:280px;" />
+        </h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>التاريخ والوقت</th>
+                <th>العملية</th>
+                <th>الأصل</th>
+                <th>اللوحة</th>
+                <th>من</th>
+                <th>إلى</th>
+                <th>المشروع</th>
+                <th>العداد</th>
+                <th>ملاحظات</th>
+              </tr>
+            </thead>
+            <tbody id="historyTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 4: SYNC & GAS CODE -->
+    <div id="syncTab" class="hidden">
+      <div class="card">
+        <h2>⚙️ إعدادات المزامنة السحابية (Google Apps Script)</h2>
+        <div class="form-grid">
+          <div class="form-group full">
+            <label>رابط Web App الخاص بـ Google Apps Script</label>
+            <input id="gasUrlInput" type="url" placeholder="https://script.google.com/macros/s/.../exec" />
+          </div>
+        </div>
+        <div style="margin-top:12px; display:flex; gap:10px; flex-wrap:wrap;">
+          <button class="btn btn-primary" onclick="saveGasConfig()">💾 حفظ الرابط</button>
+          <button class="btn btn-accent" onclick="pushAllToCloud()">⬆️ رفع الكل إلى Sheets</button>
+          <button class="btn btn-outline" onclick="syncFromCloud()">⬇️ سحب من Sheets</button>
+          <button class="btn btn-warning" onclick="seedDemoData()">🧪 تحميل بيانات تجريبية</button>
+          <button class="btn btn-danger" onclick="clearAllLocalData()">🗑️ مسح البيانات المحلية</button>
+        </div>
+        <div id="diagBox" class="diag-box">حالة التشخيص: جاهز</div>
+      </div>
+
+      <div class="card">
+        <h2>
+          <span>📜 كود Google Apps Script الجاهز (Code.gs)</span>
+          <button class="btn btn-outline btn-sm" onclick="copyGasCode()">📋 نسخ الكود</button>
+        </h2>
+        <pre id="gasCodeBlock" class="code-box">const SHEET_ASSETS = 'Assets';
+const SHEET_HISTORY = 'History';
+
+function doGet(e) {
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  const assets = readSheet_(ss, SHEET_ASSETS);
+  const history = readSheet_(ss, SHEET_HISTORY);
+  return ContentService
+    .createTextOutput(JSON.stringify({ ok: true, assets, history, syncedAt: new Date().toISOString() }))
+    .setMimeType(ContentService.MimeType.JSON);
+}
+
+function doPost(e) {
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  const body = JSON.parse(e.postData.contents || '{}');
+  if (body.action === 'syncAll') {
+    writeSheet_(ss, SHEET_ASSETS, ['id','type','name','plate','serial','project','driver','status','odometer','expiry','notes','updatedAt'], body.assets || []);
+    writeSheet_(ss, SHEET_HISTORY, ['id','timestamp','action','assetName','plate','fromDriver','toDriver','project','odometer','notes'], body.history || []);
+  }
+  return ContentService
+    .createTextOutput(JSON.stringify({ ok: true, savedAt: new Date().toISOString() }))
+    .setMimeType(ContentService.MimeType.JSON);
+}
+
+function readSheet_(ss, name) {
+  const sh = ss.getSheetByName(name);
+  if (!sh || sh.getLastRow() &lt; 2) return [];
+  const values = sh.getDataRange().getValues();
+  const headers = values.shift();
+  return values.map(row =&gt; Object.fromEntries(headers.map((h, i) => [h, row[i]])));
+}
+
+function writeSheet_(ss, name, headers, rows) {
+  let sh = ss.getSheetByName(name);
+  if (!sh) sh = ss.insertSheet(name);
+  sh.clearContents();
+  sh.appendRow(headers);
+  if (rows.length) {
+    const matrix = rows.map(r =&gt; headers.map(h =&gt; r[h] ?? ''));
+    sh.getRange(2, 1, matrix.length, headers.length).setValues(matrix);
+  }
+}</pre>
+      </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="site-footer">
+      <span>شركة الرويتع للتشغيل والصيانة المحدودة</span>
+      <span>•</span>
+      <span>إعداد وتطوير: م. هشام خليل</span>
+      <span>•</span>
+      <a href="mailto:eng.hesham@example.com">نظام إدارة الأصول v3.1</a>
+    </footer>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script>
+    const STORAGE_KEYS = {
+      assets: 'rl_assets_v3_1',
+      history: 'rl_history_v3_1',
+      projects: 'rl_projects_v3_1',
+      gasUrl: 'rl_gas_url_v3_1',
+      lastSync: 'rl_last_sync_v3_1'
+    };
+
+    let assets = [];
+    let historyLogs = [];
+    let projects = ['العقيق - محطة التنقية', 'ثراد - السد', 'حلي 2 - التحلية', 'الجانبين - الآبار'];
+    let activeQuickFilter = 'all';
+    let selectedProjectFilter = '';
+
+    // Utility: Toast
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => el.classList.add('hidden'), 3200);
+    }
+
+    // Utility: KSA Plate formatting
+    function formatKSAPlate(raw) {
+      if (!raw) return '';
+      const cleaned = raw.replace(/[-_]/g, ' ').replace(/\s+/g, ' ').trim();
+      const letters = (cleaned.match(/[\u0621-\u064A A-Za-z]/g) || []).join('').replace(/\s+/g, ' ').trim().toUpperCase();
+      const digits = (cleaned.match(/\d+/g) || []).join('').slice(0, 4);
+      if (letters && digits) return `${letters} - ${digits}`;
+      return cleaned;
+    }
+
+    // Utility: Doc expiry status
+    function getExpiryInfo(dateStr) {
+      if (!dateStr) return { label: 'غير محدد', cls: 'valid' };
+      const diffDays = Math.ceil((new Date(dateStr) - new Date()) / (1000 * 60 * 60 * 24));
+      if (diffDays < 0) return { label: 'منتهية', cls: 'expired' };
+      if (diffDays <= 30) return { label: `تنتهي خلال ${diffDays} يوم`, cls: 'soon' };
+      return { label: 'سارية', cls: 'valid' };
+    }
+
+    // Tab switching
+    function switchTab(tabId, btn) {
+      ['assetsTab', 'handoverTab', 'historyTab', 'syncTab'].forEach(id => {
+        document.getElementById(id).classList.toggle('hidden', id !== tabId);
+      });
+      document.querySelectorAll('.header-top .tab-btn[data-tab]').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      if (tabId === 'handoverTab') populateHandoverSelect();
+      if (tabId === 'historyTab') renderHistoryTable();
+    }
+
+    // Persistence
+    function saveLocal() {
+      localStorage.setItem(STORAGE_KEYS.assets, JSON.stringify(assets));
+      localStorage.setItem(STORAGE_KEYS.history, JSON.stringify(historyLogs));
+      localStorage.setItem(STORAGE_KEYS.projects, JSON.stringify(projects));
+      refreshAll();
+    }
+
+    function loadLocal() {
+      try {
+        assets = JSON.parse(localStorage.getItem(STORAGE_KEYS.assets) || '[]');
+        historyLogs = JSON.parse(localStorage.getItem(STORAGE_KEYS.history) || '[]');
+        const savedProj = JSON.parse(localStorage.getItem(STORAGE_KEYS.projects) || 'null');
+        if (Array.isArray(savedProj) && savedProj.length) projects = savedProj;
+        const params = new URLSearchParams(window.location.search);
+        const queryGas = (params.get('gas') || '').trim();
+        const gasUrl = (
+          queryGas ||
+          localStorage.getItem(STORAGE_KEYS.gasUrl) ||
+          localStorage.getItem('rl_gas_url') ||
+          localStorage.getItem('gas_web_app_url') ||
+          ''
+        ).trim();
+        if (gasUrl) {
+          localStorage.setItem(STORAGE_KEYS.gasUrl, gasUrl);
+          localStorage.setItem('rl_gas_url', gasUrl);
+        }
+        document.getElementById('gasUrlInput').value = gasUrl;
+        const lastSync = localStorage.getItem(STORAGE_KEYS.lastSync);
+        if (lastSync) document.getElementById('lastSyncText').textContent = `آخر مزامنة: ${lastSync}`;
+        updateBadge(gasUrl ? 'live' : 'offline', gasUrl ? 'متصل بـ GAS' : 'وضع محلي (LocalStorage)');
+      } catch (e) {
+        console.error(e);
+      }
+    }
+
+    function updateBadge(mode, text) {
+      const b = document.getElementById('syncStatusBadge');
+      b.className = `badge ${mode}`;
+      b.textContent = text;
+    }
+
+    // Add / Edit Asset with duplicate active plate prevention
+    function handleAssetSubmit(e) {
+      e.preventDefault();
+      const editId = document.getElementById('editAssetId').value;
+      const plate = formatKSAPlate(document.getElementById('assetPlate').value);
+      const driver = document.getElementById('assetDriver').value.trim();
+      const project = document.getElementById('assetProject').value.trim();
+
+      if (plate) {
+        const dup = assets.find(a => a.id !== editId && formatKSAPlate(a.plate) === plate && a.status === 'working');
+        if (dup) {
+          showToast(`⚠️ تنبيه: اللوحة (${plate}) مسجلة حالياً بعهدة ${dup.driver}. أكمل إخلاء العهدة أولاً.`);
+          return;
+        }
+      }
+
+      const record = {
+        id: editId || ('AST-' + Date.now()),
+        type: document.getElementById('assetType').value,
+        name: document.getElementById('assetName').value.trim(),
+        plate,
+        serial: document.getElementById('assetSerial').value.trim(),
+        project,
+        driver,
+        status: document.getElementById('assetStatus').value,
+        odometer: Number(document.getElementById('assetOdometer').value || 0),
+        expiry: document.getElementById('assetExpiry').value,
+        notes: document.getElementById('assetNotes').value.trim(),
+        updatedAt: new Date().toLocaleString('ar-SA')
+      };
+
+      if (project && !projects.includes(project)) projects.push(project);
+
+      if (editId) {
+        const idx = assets.findIndex(a => a.id === editId);
+        const prevDriver = idx >= 0 ? assets[idx].driver : '';
+        if (idx >= 0) assets[idx] = record;
+        pushHistory('تحديث أصل', record, prevDriver, driver);
+        showToast('تم تحديث بيانات الأصل بنجاح');
+      } else {
+        assets.unshift(record);
+        pushHistory('إضافة أصل', record, '-', driver);
+        showToast('تمت إضافة الأصل بنجاح');
+      }
+      resetAssetForm();
+      saveLocal();
+    }
+
+    function editAsset(id) {
+      const a = assets.find(x => x.id === id);
+      if (!a) return;
+      document.getElementById('editAssetId').value = a.id;
+      document.getElementById('assetType').value = a.type;
+      document.getElementById('assetName').value = a.name;
+      document.getElementById('assetPlate').value = a.plate || '';
+      document.getElementById('assetSerial').value = a.serial || '';
+      document.getElementById('assetProject').value = a.project || '';
+      document.getElementById('assetDriver').value = a.driver || '';
+      document.getElementById('assetStatus').value = a.status || 'working';
+      document.getElementById('assetOdometer').value = a.odometer || 0;
+      document.getElementById('assetExpiry').value = a.expiry || '';
+      document.getElementById('assetNotes').value = a.notes || '';
+      switchTab('assetsTab', document.querySelector('.tab-btn[data-tab="assetsTab"]'));
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function deleteAsset(id) {
+      const a = assets.find(x => x.id === id);
+      if (!a || !confirm(`هل تريد حذف الأصل (${a.name})؟`)) return;
+      assets = assets.filter(x => x.id !== id);
+      pushHistory('حذف أصل', a, a.driver, '-');
+      saveLocal();
+      showToast('تم حذف الأصل');
+    }
+
+    function resetAssetForm() {
+      document.getElementById('assetForm').reset();
+      document.getElementById('editAssetId').value = '';
+    }
+
+    function pushHistory(action, asset, fromDriver, toDriver, customNotes) {
+      historyLogs.unshift({
+        id: 'HIS-' + Date.now() + '-' + Math.floor(Math.random() * 1000),
+        timestamp: new Date().toLocaleString('ar-SA'),
+        action,
+        assetName: asset.name,
+        plate: asset.plate || '-',
+        fromDriver: fromDriver || '-',
+        toDriver: toDriver || '-',
+        project: asset.project || '-',
+        odometer: asset.odometer || 0,
+        notes: customNotes ?? (asset.notes || '')
+      });
+    }
+
+    // Filters & Breakdown
+    function applyQuickFilter(mode, cardEl) {
+      activeQuickFilter = mode;
+      document.querySelectorAll('.stats-grid .stat-card.clickable').forEach(c => c.classList.remove('active-filter'));
+      if (cardEl) cardEl.classList.add('active-filter');
+      renderAssetsTable();
+    }
+
+    function toggleProjectsPanel() {
+      document.getElementById('projectsBreakdownPanel').classList.toggle('open');
+      renderProjectsBreakdown();
+    }
+
+    function clearProjectFilter() {
+      selectedProjectFilter = '';
+      document.getElementById('projectFilterSelect').value = '';
+      renderAssetsTable();
+      renderProjectsBreakdown();
+    }
+
+    function renderProjectsBreakdown() {
+      const grid = document.getElementById('projectsBreakdownGrid');
+      const map = {};
+      assets.forEach(a => {
+        const p = a.project || 'غير محدد';
+        if (!map[p]) map[p] = { total: 0, working: 0, broken: 0 };
+        map[p].total++;
+        if (a.status === 'working') map[p].working++; else map[p].broken++;
+      });
+      const keys = Object.keys(map);
+      if (!keys.length) {
+        grid.innerHTML = '<div style="color:var(--muted);">لا توجد مشاريع مسجلة بعد.</div>';
+        return;
+      }
+      grid.innerHTML = keys.map(p => `
+        <div class="project-mini-card ${selectedProjectFilter === p ? 'selected' : ''}" onclick="selectedProjectFilter='${p.replace(/'/g, "\\'")}'; document.getElementById('projectFilterSelect').value=selectedProjectFilter; renderAssetsTable(); renderProjectsBreakdown();">
+          <div class="project-mini-title">${p}</div>
+          <div class="project-mini-meta">
+            <span class="project-mini-badge">الإجمالي: ${map[p].total}</span>
+            <span class="project-mini-badge">يعمل: ${map[p].working}</span>
+            <span class="project-mini-badge">متعطل: ${map[p].broken}</span>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function renderAssetsTable() {
+      const q = (document.getElementById('searchInput').value || '').trim().toLowerCase();
+      const tbody = document.getElementById('assetsTableBody');
+      const filtered = assets.filter(a => {
+        if (selectedProjectFilter && a.project !== selectedProjectFilter) return false;
+        if (activeQuickFilter === 'working' && a.status !== 'working') return false;
+        if (activeQuickFilter === 'broken' && a.status !== 'broken') return false;
+        if (activeQuickFilter === 'soon') {
+          if (!a.expiry) return false;
+          const d = Math.ceil((new Date(a.expiry) - new Date()) / 86400000);
+          if (d > 30) return false;
+        }
+        if (!q) return true;
+        return [a.type, a.name, a.plate, a.project, a.driver, a.serial].some(v => String(v || '').toLowerCase().includes(q));
+      });
+
+      if (!filtered.length) {
+        tbody.innerHTML = '<tr><td colspan="10" style="text-align:center; color:var(--muted);">لا توجد نتائج مطابقة</td></tr>';
+        return;
+      }
+
+      tbody.innerHTML = filtered.map((a, i) => {
+        const exp = getExpiryInfo(a.expiry);
+        return `
+          <tr>
+            <td>${i + 1}</td>
+            <td>${a.type}</td>
+            <td><strong>${a.name}</strong></td>
+            <td>${a.plate || '-'}</td>
+            <td>${a.project || '-'}</td>
+            <td>${a.driver || '-'}</td>
+            <td><span class="pill ${a.status}">${a.status === 'working' ? 'يعمل' : 'متعطل'}</span></td>
+            <td>${Number(a.odometer || 0).toLocaleString()}</td>
+            <td><span class="pill ${exp.cls}">${exp.label}</span></td>
+            <td>
+              <button class="btn btn-outline btn-sm" onclick="editAsset('${a.id}')">تعديل</button>
+              <button class="btn btn-danger btn-sm" onclick="deleteAsset('${a.id}')">حذف</button>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    // Handover functions
+    function populateHandoverSelect() {
+      const sel = document.getElementById('handoverAssetSelect');
+      sel.innerHTML = assets.map(a => `<option value="${a.id}">${a.name} (${a.plate || 'بدون لوحة'}) — ${a.driver}</option>`).join('');
+      onHandoverAssetChange();
+    }
+
+    function onHandoverAssetChange() {
+      const a = assets.find(x => x.id === document.getElementById('handoverAssetSelect').value);
+      if (!a) return;
+      document.getElementById('handoverProject').value = a.project || '';
+      document.getElementById('handoverOdometer').value = a.odometer || 0;
+      document.getElementById('handoverStatus').value = a.status || 'working';
+    }
+
+    function renderEmployeeHandoverSummary() {
+      const emp = document.getElementById('handoverEmployee').value.trim();
+      const box = document.getElementById('empHandoverSummary');
+      if (!emp) { box.classList.add('hidden'); return; }
+      const items = assets.filter(a => (a.driver || '').includes(emp));
+      document.getElementById('empSummaryName').textContent = emp;
+      document.getElementById('empSummaryItems').innerHTML = items.length
+        ? items.map(a => `<span class="project-tag">${a.name} (${a.plate || '-'})</span>`).join('')
+        : '<span style="color:var(--muted);">لا توجد عهد حالية مسجلة باسم هذا الموظف</span>';
+      box.classList.remove('hidden');
+    }
+
+    function executeHandover() {
+      const id = document.getElementById('handoverAssetSelect').value;
+      const asset = assets.find(x => x.id === id);
+      if (!asset) return showToast('اختر أصلاً أولاً');
+      const action = document.getElementById('handoverAction').value;
+      const newDriver = document.getElementById('handoverEmployee').value.trim() || asset.driver;
+      const newProject = document.getElementById('handoverProject').value.trim() || asset.project;
+      const odo = Number(document.getElementById('handoverOdometer').value || asset.odometer || 0);
+      const st = document.getElementById('handoverStatus').value;
+      const notes = document.getElementById('handoverNotes').value.trim();
+      const prevDriver = asset.driver;
+
+      asset.driver = action === 'استلام' ? 'المستودع / إخلاء' : newDriver;
+      asset.project = newProject;
+      asset.odometer = odo;
+      asset.status = st;
+      asset.updatedAt = new Date().toLocaleString('ar-SA');
+
+      pushHistory(action, asset, prevDriver, asset.driver, notes);
+      saveLocal();
+      populateHandoverSelect();
+      renderEmployeeHandoverSummary();
+      showToast(`تم توثيق عملية (${action}) بنجاح`);
+    }
+
+    function addProjectTag() {
+      const p = prompt('أدخل اسم المشروع الجديد:');
+      if (!p || !p.trim()) return;
+      if (!projects.includes(p.trim())) projects.push(p.trim());
+      saveLocal();
+    }
+
+    function renderProjectTags() {
+      const c = document.getElementById('projectTagsContainer');
+      c.innerHTML = projects.map((p, idx) => `
+        <span class="project-tag">${p} <button onclick="projects.splice(${idx},1); saveLocal();">×</button></span>
+      `).join('');
+      const dl = document.getElementById('projectsList');
+      dl.innerHTML = projects.map(p => `<option value="${p}">`).join('');
+      const sel = document.getElementById('projectFilterSelect');
+      const cur = sel.value;
+      sel.innerHTML = '<option value="">كل المشاريع</option>' + projects.map(p => `<option value="${p}">${p}</option>`).join('');
+      sel.value = cur;
+    }
+
+    function renderHistoryTable() {
+      const q = (document.getElementById('historySearch').value || '').trim().toLowerCase();
+      const tbody = document.getElementById('historyTableBody');
+      const rows = historyLogs.filter(h => !q || Object.values(h).some(v => String(v || '').toLowerCase().includes(q)));
+      tbody.innerHTML = rows.length ? rows.map(h => `
+        <tr>
+          <td>${h.timestamp}</td>
+          <td><strong>${h.action}</strong></td>
+          <td>${h.assetName}</td>
+          <td>${h.plate}</td>
+          <td>${h.fromDriver}</td>
+          <td>${h.toDriver}</td>
+          <td>${h.project}</td>
+          <td>${Number(h.odometer || 0).toLocaleString()}</td>
+          <td>${h.notes || '-'}</td>
+        </tr>
+      `).join('') : '<tr><td colspan="9" style="text-align:center; color:var(--muted);">لا توجد حركات مسجلة</td></tr>';
+    }
+
+    // Stats refresh
+    function refreshStats() {
+      const total = assets.length;
+      const working = assets.filter(a => a.status === 'working').length;
+      const broken = assets.filter(a => a.status === 'broken').length;
+      const soon = assets.filter(a => a.expiry && Math.ceil((new Date(a.expiry) - new Date()) / 86400000) <= 30).length;
+      const projCount = new Set(assets.map(a => a.project).filter(Boolean)).size;
+      document.getElementById('statTotal').textContent = total;
+      document.getElementById('statWorking').textContent = working;
+      document.getElementById('statBroken').textContent = broken;
+      document.getElementById('statSoon').textContent = soon;
+      document.getElementById('statProjects').textContent = projCount;
+      document.getElementById('recordsCountBadge').textContent = `${total} أصل مسجل`;
+    }
+
+    function refreshAll() {
+      refreshStats();
+      renderProjectTags();
+      renderAssetsTable();
+      renderProjectsBreakdown();
+      renderHistoryTable();
+    }
+
+    // ExcelJS RTL Export with repeating print headers
+    async function exportExcelRTL() {
+      const wb = new ExcelJS.Workbook();
+      const ws = wb.addWorksheet('الأصول', { views: [{ rightToLeft: true }] });
+      ws.pageSetup = { orientation: 'landscape', paperSize: 9, fitToPage: true, fitToWidth: 1, fitToHeight: 0 };
+      ws.printTitlesRow = '1:1';
+      ws.columns = [
+        { header: 'النوع', key: 'type', width: 18 },
+        { header: 'الاسم / الطراز', key: 'name', width: 26 },
+        { header: 'رقم اللوحة', key: 'plate', width: 18 },
+        { header: 'المشروع', key: 'project', width: 24 },
+        { header: 'المسؤول الحالي', key: 'driver', width: 22 },
+        { header: 'الحالة', key: 'status', width: 14 },
+        { header: 'العداد', key: 'odometer', width: 14 },
+        { header: 'الانتهاء', key: 'expiry', width: 16 }
+      ];
+      ws.getRow(1).font = { bold: true, color: { argb: 'FFFFFFFF' } };
+      ws.getRow(1).fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FF0F2942' } };
+      assets.forEach(a => ws.addRow({ ...a, status: a.status === 'working' ? 'يعمل' : 'متعطل' }));
+      const buf = await wb.xlsx.writeBuffer();
+      const blob = new Blob([buf], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = 'AlRowaita_Assets_RTL.xlsx';
+      link.click();
+      URL.revokeObjectURL(url);
+      showToast('تم تصدير ملف Excel بنجاح');
+    }
+
+    // Cloud GAS sync
+    function saveGasConfig() {
+      const url = document.getElementById('gasUrlInput').value.trim();
+      localStorage.setItem(STORAGE_KEYS.gasUrl, url);
+      localStorage.setItem('rl_gas_url', url);
+      updateBadge(url ? 'live' : 'offline', url ? 'متصل بـ GAS' : 'وضع محلي (LocalStorage)');
+      document.getElementById('diagBox').textContent = url ? ('حالة التشخيص: تم حفظ الرابط ' + url) : 'حالة التشخيص: تم مسح الرابط';
+      showToast('تم حفظ رابط Google Apps Script');
+    }
+
+    function getGasUrl_() {
+      const inputEl = document.getElementById('gasUrlInput');
+      const fromInput = (inputEl && inputEl.value || '').trim();
+      const fromStorage = (
+        localStorage.getItem(STORAGE_KEYS.gasUrl) ||
+        localStorage.getItem('rl_gas_url') ||
+        localStorage.getItem('gas_web_app_url') ||
+        ''
+      ).trim();
+      const url = fromInput || fromStorage;
+      if (url && inputEl && !fromInput) inputEl.value = url;
+      if (url) localStorage.setItem(STORAGE_KEYS.gasUrl, url);
+      return url;
+    }
+
+    async function pushAllToCloud() {
+      const url = getGasUrl_();
+      if (!url) {
+        document.getElementById('diagBox').textContent = 'حالة التشخيص: لم يتم العثور على رابط Web App (أدخل الرابط واضغط حفظ الرابط)';
+        return showToast('أدخل رابط Google Apps Script أولاً');
+      }
+      updateBadge('syncing', 'جاري الرفع...');
+      try {
+        const res = await fetch(url, {
+          method: 'POST',
+          mode: 'cors',
+          redirect: 'follow',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({ action: 'syncAll', assets, history: historyLogs })
+        });
+        const text = await res.text();
+        let data;
+        try { data = JSON.parse(text); } catch (_) { data = { ok: res.ok }; }
+        if (data.ok) {
+          const ts = new Date().toLocaleString('ar-SA');
+          localStorage.setItem(STORAGE_KEYS.lastSync, ts);
+          document.getElementById('lastSyncText').textContent = `آخر مزامنة: ${ts}`;
+          updateBadge('live', 'متصل بـ GAS');
+          document.getElementById('diagBox').textContent = `حالة التشخيص: تم الرفع بنجاح (${assets.length} أصل)`;
+          showToast('تمت المزامنة إلى Google Sheets');
+        }
+      } catch (err) {
+        updateBadge('offline', 'خطأ اتصال');
+        document.getElementById('diagBox').textContent = `حالة التشخيص: تعذر الاتصال (${err.message})`;
+        showToast('تعذر الاتصال بالخادم السحابي');
+      }
+    }
+
+    async function syncFromCloud() {
+      const url = getGasUrl_();
+      if (!url) {
+        document.getElementById('diagBox').textContent = 'حالة التشخيص: لم يتم العثور على رابط Web App (أدخل الرابط واضغط حفظ الرابط)';
+        return showToast('أدخل رابط Google Apps Script أولاً');
+      }
+      updateBadge('syncing', 'جاري السحب...');
+      try {
+        const res = await fetch(url, { method: 'GET', mode: 'cors', redirect: 'follow' });
+        const text = await res.text();
+        const data = JSON.parse(text);
+        if (data.ok && Array.isArray(data.assets)) {
+          assets = data.assets;
+          if (Array.isArray(data.history)) historyLogs = data.history;
+          saveLocal();
+          const ts = new Date().toLocaleString('ar-SA');
+          localStorage.setItem(STORAGE_KEYS.lastSync, ts);
+          document.getElementById('lastSyncText').textContent = `آخر مزامنة: ${ts}`;
+          updateBadge('live', 'متصل بـ GAS');
+          showToast('تم سحب البيانات من Google Sheets');
+        }
+      } catch (err) {
+        updateBadge('offline', 'خطأ اتصال');
+        showToast('تعذر سحب البيانات');
+      }
+    }
+
+    function copyGasCode() {
+      navigator.clipboard?.writeText(document.getElementById('gasCodeBlock').textContent);
+      showToast('تم نسخ كود Google Apps Script');
+    }
+
+    function copyPortalLink() {
+      navigator.clipboard?.writeText(window.location.href);
+      showToast('تم نسخ رابط البوابة');
+    }
+
+    function shareWhatsAppSummary() {
+      const total = assets.length;
+      const working = assets.filter(a => a.status === 'working').length;
+      const broken = assets.filter(a => a.status === 'broken').length;
+      const text = encodeURIComponent(`ملخص أصول شركة الرويتع:\n• الإجمالي: ${total}\n• يعمل: ${working}\n• متعطل: ${broken}`);
+      window.open(`https://wa.me/?text=${text}`, '_blank');
+    }
+
+    function seedDemoData() {
+      assets = [
+        { id: 'AST-101', type: 'مركبة', name: 'Toyota Prado 2009', plate: 'أ ب ج - 4821', serial: 'JTEBU25J195001', project: 'العقيق - محطة التنقية', driver: 'م. هشام خليل', status: 'working', odometer: 245800, expiry: '2027-02-15', notes: 'بحالة ممتازة', updatedAt: new Date().toLocaleString('ar-SA') },
+        { id: 'AST-102', type: 'مولد كهربائي', name: 'ComAp Genset 250kVA', plate: 'د هـ و - 1109', serial: 'GEN-250-99', project: 'حلي 2 - التحلية', driver: 'م. أحمد خلف', status: 'working', odometer: 4120, expiry: '2027-01-10', notes: 'تم تحديث شاشة العرض', updatedAt: new Date().toLocaleString('ar-SA') },
+        { id: 'AST-103', type: 'معدة ثقيلة', name: 'SANY Excavator', plate: 'ز ح ط - 7732', serial: 'SANY-EMMC-03', project: 'ثراد - السد', driver: 'م. جواد', status: 'broken', odometer: 11850, expiry: '2026-12-28', notes: 'تحتاج فحص هيدروليك', updatedAt: new Date().toLocaleString('ar-SA') }
+      ];
+      pushHistory('تهيئة تجريبية', assets[0], '-', assets[0].driver, 'بيانات أولية');
+      saveLocal();
+      showToast('تم تحميل البيانات التجريبية');
+    }
+
+    function clearAllLocalData() {
+      if (!confirm('سيتم مسح جميع البيانات المحلية. هل أنت متأكد؟')) return;
+      assets = [];
+      historyLogs = [];
+      saveLocal();
+      showToast('تم مسح البيانات المحلية');
+    }
+
+    const LOGO_STORAGE_KEY = 'rl_custom_logo_v3_1';
+    const DEFAULT_LOGO_URI = "data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%230f2942'/%3E%3Cstop offset='100%25' stop-color='%230d9488'/%3E%3C/linearGradient%3E%3C/defs%3E%3Ccircle cx='60' cy='60' r='55' fill='url(%23g)'/%3E%3Ccircle cx='60' cy='60' r='47' fill='none' stroke='%23ffffff' stroke-width='2.5' stroke-opacity='0.5'/%3E%3Cpath d='M34 79V41h23c10 0 16 5 16 13 0 7-5 11-12 13l14 12H64L52 69h-6v10zm12-18h11c5 0 7-2 7-6s-2-5-7-5H46zm34-20h9v29h13v9H80z' fill='%23ffffff'/%3E%3C/svg%3E";
+
+    function applySavedLogo() {
+      const savedLogo = localStorage.getItem(LOGO_STORAGE_KEY);
+      const img = document.getElementById('companyLogoImg');
+      if (!img) return;
+      img.onerror = () => {
+        localStorage.removeItem(LOGO_STORAGE_KEY);
+        img.src = DEFAULT_LOGO_URI;
+      };
+      img.src = (savedLogo && savedLogo.startsWith('data:image/')) ? savedLogo : DEFAULT_LOGO_URI;
+      img.style.display = 'block';
+    }
+
+    function handleCustomLogoUpload(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        localStorage.setItem(LOGO_STORAGE_KEY, reader.result);
+        applySavedLogo();
+        showToast('تم تحديث شعار الشركة وحفظه محلياً');
+      };
+      reader.readAsDataURL(file);
+    }
+
+    // Init
+    loadLocal();
+    applySavedLogo();
+    refreshAll();
+  </script>
+</body>
+</html>
